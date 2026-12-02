@@ -38,8 +38,9 @@ eCLIP libraries in GSE180129 (all hg19):
 
 | File | What it does | Feeds |
 |---|---|---|
-| `20210120_standard_eclip/Au_eCLIP.yaml` | eCLIP pipeline (YeoLab eclip 0.7.0, `wf_get_peaks_scatter_chimeric_se`) manifest: IP vs size-matched input, Au1/Au5, Au2/Au6, Au3/Au7 | GEO `gk.Au{1,2,3,5,6,7}...norm.{pos,neg}.bw`, `gk.Au1...peakClusters.normed.compressed.bed` (md5 confirmed); AGO2 peaks in Methods "Chimeric AGO2 eCLIP data analysis" |
+| `20210120_standard_eclip/Au_eCLIP.yaml` | eCLIP pipeline (YeoLab eclip 0.7.0, `wf_get_peaks_scatter_chimeric_se`) manifest: IP vs size-matched input, Au1/Au5, Au2/Au6, Au3/Au7 | GEO `gk.Au{1,2,3,5,6,7}...norm.{pos,neg}.bw`, `gk.Au1...peakClusters.normed.compressed.bed` (md5 confirmed); `gk.Au1...peakClusters.bed` (in the GEO submission checksum sheet, but not posted on the GEO sample page); AGO2 peaks in Methods "Chimeric AGO2 eCLIP data analysis" |
 | `20210120_standard_eclip/cellsB_IDR.yaml` | IDR / merge_peaks pipeline (0.0.6, `wf_full_IDR_pipeline_2inputs_scatter`) on CB rep 1 and rep 2 | GEO `cellsB_rep1.vs.cellsB_rep2.bed` (md5 confirmed); "CB peaks" track in Fig 3F |
+| `20210120_standard_eclip/peak_trackhubs/run_makebigbeds.sh` | Fixes and sorts eCLIP peak BEDs and converts them to bigBed (UCSC hub). Its second loop writes `cellsB_rep1.vs.cellsB_rep2.fx.sorted.bed` | "CB eCLIP Peaks" track in Fig 3F / Fig S3I (`CB-eclip-peaks.bed` in the IGV session is this file, md5 4eeb93d69e47647af39493e8ba5ddfeb) |
 | `20210120_standard_eclip/Au_eCLIP/qc/run_qc.sh` | eCLIP read/mapping QC summary (`eclipqc` 0.1.0) | Table S3 (probable) |
 | `20210119_total_chimeric/Au-total.yaml` | Chimeric eCLIP pipeline (eclash 0.0.4, `wf_clashseqcore_se_1barcode_scatter`): collapse, bowtie2 reverse-map of miRBase mature miRs, STAR on the mRNA part, PCR dedup | Chimera BAMs used by all downstream steps; Methods "To identify chimeras within total eCLIP datasets" |
 | `20210119_total_chimeric/Au-total/qc/run_qc.sh` | Chimera QC summary | Table S3 (probable) |
@@ -50,8 +51,10 @@ eCLIP libraries in GSE180129 (all hg19):
 | `02_annotate_peaks/run_annotation.sh` | Annotates peaks to GENCODE v19 regions with E. Van Nostrand's `annotate_peaks_bedformat_wproxdistal_lncRNA.pl` (not included) | Inputs to `identify_region_distribution.ipynb`, `04_*`, `05_*` |
 | `02_annotate_peaks/identify_region_distribution.ipynb` | Region (CDS/3'UTR/intron) fractions for total and targeted peaks; writes the `*.formatted.txt` peak/gene tables sent to G. Krivdova | Methods "peaks were annotated (Gencode v19) to identify the fractions of bound genic regions" (probable); target gene lists behind Fig 3E-G, Fig 4H, Fig 5N, Table S4 (probable) |
 | `04_overlap_targeted_peaks_seeds/run_homer_cmds.ipynb` | De novo HOMER motifs (`analyze_motifs`, eclipanalysis 0.0.3a) on targeted peaks | Methods "De novo motif analysis using HOMER ... expected miRNA seed" (probable) |
-| `05_overlap_total_chimeric_eclip_peaks/overlap_chimeric_reads_with_eclip_peaks.ipynb` | Overlaps deduplicated chimeric reads with reproducible (IDR) AGO2 peaks; assigns a miR to each read; pulls miR-130a chimeras | Methods "Chimeric reads were then PCR-deduplicated and overlapped with identified AGO2 peaks"; "miR-130a chimeras" track in Fig 3F; miR-130a target lists (probable) |
-| `IGV/IGV.ipynb` | igv-jupyterlab session with CB1/CB2 eCLIP, input and chimera BAMs plus reproducible peaks | Fig 3F, Fig S3I browser tracks (probable: track set and labels match; extra published tracks were added later in desktop IGV) |
+| `05_overlap_total_chimeric_eclip_peaks/overlap_chimeric_reads_with_eclip_peaks.ipynb` | Overlaps deduplicated chimeric reads with reproducible (IDR) AGO2 peaks; assigns a miR to each read; pulls miR-130a chimeras | Methods "Chimeric reads were then PCR-deduplicated and overlapped with identified AGO2 peaks"; "miR-130a chimeras" track in Fig 3F; miR-130a target lists (probable). The sample lists in the two loops were edited between runs (first `Au1`/`Au2`/`Au3`, then the `Au2-3-intersectAu{2,3}` reps); the saved cells show the last edit only |
+| `05_overlap_total_chimeric_eclip_peaks/inputs/run_samtools_merge.sh` | Merges, sorts and indexes the Au2 and Au3 (CB rep 1, rep 2) miR-130a chimera BAMs from the 05 notebook into `Au2-3-reads_overlapping_IDR_peaks.sorted.bam` | "miR-130a chimeras" track in Fig 3F / Fig S3I (probable: same BAM, md5 030a1db09e79d593c4747183143df192, is in the 2021-06-25 IGV figure folder) |
+| `IGV/igv_session.xml` | Desktop IGV session (2021-06-23, from `permanent_data/IGV/gabriela.tar.gz`): CB1/CB2 eCLIP (CLIP), eCLIP (Input) and Chimeric Reads coverage, "CB eCLIP Peaks", miR-130a seed (AGTGCA) tracks, with track names, colors and data ranges | Fig 3F, Fig S3I browser panels (probable: the panels were rendered from this session; the miR-130a chimeras track was added afterwards) |
+| `IGV/IGV.ipynb` | igv-jupyterlab preview with CB1/CB2 eCLIP, input and chimera BAMs plus reproducible peaks | Preview of the Fig 3F, Fig S3I tracks (probable) |
 
 ## Tools and versions (as loaded by the code)
 
@@ -85,7 +88,13 @@ eCLIP libraries in GSE180129 (all hg19):
   `Au-targeted.yaml` give its enrichment primer as miR-126-3p (`CGTACCGTGAGTAATAATGCG`), not miR-130a-3p
   (`CAGTGCAATGTTAAAAGGGCAT`, used for Au9 and Au13). Au9 (Kasumi-1) is titled "cells C" in GEO; in the lab sample
   sheet Kasumi-1 is "cells A".
-- The total chimeric eCLIP BAMs overlapped with IDR peaks in `05_*` (`Au2-3-intersectAu{2,3}...`) were made outside
-  the notebooks; no script for that step was found.
+- The `Au2-3-intersectAu{2,3}...` inputs of `05_*` are renamed symlinks: the BAMs and metrics point to the Au2 and Au3
+  chimera outputs of `Au-total.yaml`, and the peak file points to the annotated IDR peaks (`cellsB_rep1.vs.cellsB_rep2.bed`
+  through `02_*`). The overlap itself is done in the `05_*` notebook.
+- The miR-130a chimera counts in the paper (100 and 890 in Kasumi-1, 67 shared, 40 3'UTR genes; Table S4) are not
+  computed by this code. They come from co-author filtering of the tables delivered from `05_*` and `02_*`.
+- `IGV/igv_session.xml` keeps the paths of the laptop it was saved on (`/Users/brianyee/Downloads/gabriela/...`); the
+  BAMs it loads are copies of the TSCC BAMs named in `IGV/IGV.ipynb`, and `CB-eclip-peaks.bed` is a copy of
+  `cellsB_rep1.vs.cellsB_rep2.fx.sorted.bed` from `run_makebigbeds.sh`.
 - Table S3 and the supplementary figures could not be downloaded to check against the QC tables and region plots,
   so those links are marked probable.

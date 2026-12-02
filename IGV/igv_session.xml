@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Session genome="hg19" hasGeneTrack="true" hasSequenceTrack="true" locus="chr3:176741764-176742063" version="8">
+    <Resources>
+        <Resource path="../../clash/CB1-chimeras.bam"/>
+        <Resource path="CB1-input.bam"/>
+        <Resource path="CB1-eclip.bam"/>
+        <Resource path="CB-eclip-peaks.bed"/>
+        <Resource path="CB2-eclip.bam"/>
+        <Resource path="CB2-input.bam"/>
+        <Resource path="../../clash/CB2-chimeras.bam"/>
+    </Resources>
+    <Panel height="548" name="DataPanel" width="881">
+        <Track attributeKey="Reference sequence" clazz="org.broad.igv.track.SequenceTrack" fontSize="16" id="Reference sequence" name="Reference sequence" visible="true"/>
+        <Track attributeKey="RefSeq Genes" clazz="org.broad.igv.track.FeatureTrack" color="0,0,178" colorScale="ContinuousColorScale;0.0;444.0;255,255,255;0,0,178" fontSize="16" height="35" id="hg19_genes" name="RefSeq Genes" visible="true"/>
+        <Track attributeKey="CB1-eclip.bam Coverage" autoScale="false" clazz="org.broad.igv.sam.CoverageTrack" color="164,164,247" colorScale="ContinuousColorScale;0.0;267.0;255,255,255;175,175,175" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB1-eclip.bam_coverage" name="CB1 eCLIP (CLIP)" snpThreshold="100.0" visible="true">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="300.0" minimum="0.0" type="LINEAR"/>
+        </Track>
+        <Track attributeKey="CB1-input.bam Coverage" autoScale="false" clazz="org.broad.igv.sam.CoverageTrack" color="255,184,88" colorScale="ContinuousColorScale;0.0;14.0;255,255,255;175,175,175" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB1-input.bam_coverage" name="CB1 eCLIP (Input)" snpThreshold="100.0" visible="true">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="300.0" minimum="0.0" type="LINEAR"/>
+        </Track>
+        <Track attributeKey="CB1-chimeras.bam Coverage" autoScale="false" clazz="org.broad.igv.sam.CoverageTrack" color="5,5,242" colorScale="ContinuousColorScale;0.0;10.0;255,255,255;175,175,175" fontSize="16" id="/Users/brianyee/Downloads/gabriela/clash/CB1-chimeras.bam_coverage" name="CB1 Chimeric Reads" snpThreshold="100.0" visible="true">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="40.0" minimum="0.0" type="LINEAR"/>
+        </Track>
+        <Track attributeKey="CB2-eclip.bam Coverage" autoScale="false" clazz="org.broad.igv.sam.CoverageTrack" color="164,164,247" colorScale="ContinuousColorScale;0.0;201.0;255,255,255;175,175,175" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB2-eclip.bam_coverage" name="CB2 eCLIP (CLIP)" snpThreshold="100.0" visible="true">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="300.0" minimum="0.0" type="LINEAR"/>
+        </Track>
+        <Track attributeKey="CB2-input.bam Coverage" autoScale="false" clazz="org.broad.igv.sam.CoverageTrack" color="255,184,88" colorScale="ContinuousColorScale;0.0;15.0;255,255,255;175,175,175" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB2-input.bam_coverage" name="CB2 eCLIP (Input)" snpThreshold="100.0" visible="true">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="300.0" minimum="0.0" type="LINEAR"/>
+        </Track>
+        <Track attributeKey="CB2-chimeras.bam Junctions" clazz="org.broad.igv.sam.SpliceJunctionTrack" fontSize="16" height="60" id="/Users/brianyee/Downloads/gabriela/clash/CB2-chimeras.bam_junctions" name="CB2-chimeras.bam Junctions" visible="false"/>
+        <Track attributeKey="CB2-chimeras.bam" clazz="org.broad.igv.sam.AlignmentTrack" displayMode="EXPANDED" experimentType="OTHER" fontSize="16" id="/Users/brianyee/Downloads/gabriela/clash/CB2-chimeras.bam" name="CB2-chimeras.bam" visible="false">
+            <RenderOptions/>
+        </Track>
+        <Track attributeKey="CB2-chimeras.bam Coverage" autoScale="false" clazz="org.broad.igv.sam.CoverageTrack" color="5,5,242" colorScale="ContinuousColorScale;0.0;60.0;255,255,255;175,175,175" fontSize="16" id="/Users/brianyee/Downloads/gabriela/clash/CB2-chimeras.bam_coverage" name="CB2 Chimeric Reads" snpThreshold="100.0" visible="true">
+            <DataRange baseline="0.0" drawBaseline="true" flipAxis="false" maximum="40.0" minimum="0.0" type="LINEAR"/>
+        </Track>
+        <Track attributeKey="CB1-chimeras.bam Junctions" clazz="org.broad.igv.sam.SpliceJunctionTrack" fontSize="16" height="60" id="/Users/brianyee/Downloads/gabriela/clash/CB1-chimeras.bam_junctions" name="CB1-chimeras.bam Junctions" visible="false"/>
+        <Track attributeKey="CB1-chimeras.bam" clazz="org.broad.igv.sam.AlignmentTrack" displayMode="EXPANDED" experimentType="OTHER" fontSize="16" id="/Users/brianyee/Downloads/gabriela/clash/CB1-chimeras.bam" name="CB1-chimeras.bam" visible="false">
+            <RenderOptions/>
+        </Track>
+        <Track attributeKey="CB2-input.bam Junctions" clazz="org.broad.igv.sam.SpliceJunctionTrack" fontSize="16" height="60" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB2-input.bam_junctions" name="CB2-input.bam Junctions" visible="false"/>
+        <Track attributeKey="CB2-input.bam" clazz="org.broad.igv.sam.AlignmentTrack" displayMode="EXPANDED" experimentType="RNA" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB2-input.bam" name="CB2-input.bam" visible="false">
+            <RenderOptions/>
+        </Track>
+        <Track attributeKey="CB1-input.bam Junctions" clazz="org.broad.igv.sam.SpliceJunctionTrack" fontSize="16" height="60" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB1-input.bam_junctions" name="CB1-input.bam Junctions" visible="false"/>
+        <Track attributeKey="CB1-input.bam" clazz="org.broad.igv.sam.AlignmentTrack" displayMode="EXPANDED" experimentType="RNA" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB1-input.bam" name="CB1-input.bam" visible="false">
+            <RenderOptions/>
+        </Track>
+        <Track attributeKey="CB-eclip-peaks.bed" clazz="org.broad.igv.track.FeatureTrack" color="0,0,178" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB-eclip-peaks.bed" name="CB eCLIP Peaks" showFeatureNames="false" visible="true"/>
+        <Track attributeKey="CB2-eclip.bam Junctions" clazz="org.broad.igv.sam.SpliceJunctionTrack" fontSize="16" height="60" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB2-eclip.bam_junctions" name="CB2-eclip.bam Junctions" visible="false"/>
+        <Track attributeKey="CB2-eclip.bam" clazz="org.broad.igv.sam.AlignmentTrack" displayMode="EXPANDED" experimentType="RNA" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB2-eclip.bam" name="CB2-eclip.bam" visible="false">
+            <RenderOptions/>
+        </Track>
+        <Track attributeKey="CB1-eclip.bam Junctions" clazz="org.broad.igv.sam.SpliceJunctionTrack" fontSize="16" height="60" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB1-eclip.bam_junctions" name="CB1-eclip.bam Junctions" visible="false"/>
+        <Track attributeKey="CB1-eclip.bam" clazz="org.broad.igv.sam.AlignmentTrack" displayMode="EXPANDED" experimentType="RNA" fontSize="16" id="/Users/brianyee/Downloads/gabriela/eclip/IGV/CB1-eclip.bam" name="CB1-eclip.bam" visible="false">
+            <RenderOptions/>
+        </Track>
+        <Track attributeKey="AGTGCA (+)" clazz="org.broad.igv.track.FeatureTrack" color="0,0,178" displayMode="SQUISHED" featureVisibilityWindow="10000000" fontSize="16" id="AGTGCA (+)" name="hsa-miR-130a Seed" visible="true"/>
+    </Panel>
+    <Panel height="40" name="FeaturePanel" width="881">
+        <Track attributeKey="AGTGCA (-)" clazz="org.broad.igv.track.FeatureTrack" color="255,0,0" displayMode="SQUISHED" featureVisibilityWindow="10000000" fontSize="16" id="AGTGCA (-)" name="hsa-miR-130a Seed" visible="true"/>
+    </Panel>
+    <PanelLayout dividerFractions="0.935374149659864"/>
+    <HiddenAttributes>
+        <Attribute name="DATA FILE"/>
+        <Attribute name="DATA TYPE"/>
+        <Attribute name="NAME"/>
+    </HiddenAttributes>
+</Session>
