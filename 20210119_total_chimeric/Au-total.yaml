@@ -1,0 +1,71 @@
+#!/usr/bin/env eCLASH_singleend
+## eclash
+## wf_clashseqcore_pe_2barcodes.cwl
+
+dataset_name: gk
+species: hg19
+
+samples:
+  - 
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20210107_stefan_gabi_chimclips/igm-storage2.ucsd.edu/201113_A00953_0185_AHN7TMDSXY/Au1_S1_L001_R1_001.fastq.gz
+    adapters:
+      class: File
+      path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/Ril19_adapters.fasta
+    name: Au1
+  - 
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20210107_stefan_gabi_chimclips/igm-storage2.ucsd.edu/201113_A00953_0185_AHN7TMDSXY/Au2_S2_L001_R1_001.fastq.gz
+    adapters:
+      class: File
+      path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/Ril19_adapters.fasta
+    name: Au2
+  - 
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20210107_stefan_gabi_chimclips/igm-storage2.ucsd.edu/201113_A00953_0185_AHN7TMDSXY/Au3_S3_L001_R1_001.fastq.gz
+    adapters:
+      class: File
+      path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/Ril19_adapters.fasta
+    name: Au3
+  - 
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20210107_stefan_gabi_chimclips/igm-storage2.ucsd.edu/201113_A00953_0185_AHN7TMDSXY/Au5_S5_L001_R1_001.fastq.gz
+    adapters:
+      class: File
+      path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/Ril19_adapters.fasta
+    name: Au5
+  - 
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20210107_stefan_gabi_chimclips/igm-storage2.ucsd.edu/201113_A00953_0185_AHN7TMDSXY/Au6_S6_L001_R1_001.fastq.gz
+    adapters:
+      class: File
+      path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/Ril19_adapters.fasta
+    name: Au6
+  - 
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20210107_stefan_gabi_chimclips/igm-storage2.ucsd.edu/201113_A00953_0185_AHN7TMDSXY/Au7_S7_L001_R1_001.fastq.gz
+    adapters:
+      class: File
+      path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/Ril19_adapters.fasta
+    name: Au7
+mirna_fasta:
+  class: File
+  path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/hsa_mature.T.fa
+bowtie_genome_prefix: hg19
+bowtie_genome_directory:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/hg19_bowtie
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/star_2_7_6a_gencode19_sjdb
+  
+chrom_sizes:
+  class: File
+  path: /projects/ps-yeolab4/software/eclash/0.0.4/examples/inputs/star_2_7_6a_gencode19_sjdb/chrNameLength.txt

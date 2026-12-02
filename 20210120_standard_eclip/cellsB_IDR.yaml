@@ -1,0 +1,25 @@
+#!/usr/bin/env eCLIP_full_IDR_pipeline_2inputs_scatter
+
+species: hg19
+samples:
+  - 
+    - name: cellsB_rep1
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/gabriela_chimclip_20201202/permanent_data/20210120_standard_eclip/Au_eCLIP/results/gk.Au2.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/gabriela_chimclip_20201202/permanent_data/20210120_standard_eclip/Au_eCLIP/results/gk.Au6.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/gabriela_chimclip_20201202/permanent_data/20210120_standard_eclip/Au_eCLIP/results/gk.Au2.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.bed
+    - name: cellsB_rep2
+      ip_bam: 
+        class: File
+        path: /home/bay001/projects/gabriela_chimclip_20201202/permanent_data/20210120_standard_eclip/Au_eCLIP/results/gk.Au3.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      input_bam:
+        class: File
+        path: /home/bay001/projects/gabriela_chimclip_20201202/permanent_data/20210120_standard_eclip/Au_eCLIP/results/gk.Au7.umi.r1.fq.genome-mappedSoSo.rmDupSo.bam
+      peak_clusters:
+        class: File
+        path: /home/bay001/projects/gabriela_chimclip_20201202/permanent_data/20210120_standard_eclip/Au_eCLIP/results/gk.Au3.umi.r1.fq.genome-mappedSoSo.rmDupSo.peakClusters.bed
